@@ -1,4 +1,3 @@
-
 package com.example.taskservice.controller;
 
 import com.example.taskservice.model.Task;
@@ -11,19 +10,19 @@ import java.util.List;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    private final TaskRepository repo;
+    private final TaskRepository repository;
 
-    public TaskController(TaskRepository repo) {
-        this.repo = repo;
+    public TaskController(TaskRepository repository) {
+        this.repository = repository;
     }
 
     @GetMapping
     public List<Task> all() {
-        return repo.findAll();
+        return repository.findAll();
     }
 
     @PostMapping
     public Task create(@RequestBody Task task) {
-        return repo.save(task);
+        return repository.save(task);
     }
 }

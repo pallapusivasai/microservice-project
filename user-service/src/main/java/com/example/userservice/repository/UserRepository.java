@@ -1,4 +1,3 @@
-
 package com.example.userservice.repository;
 
 import com.example.userservice.model.User;

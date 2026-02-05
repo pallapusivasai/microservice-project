@@ -10,19 +10,19 @@ import java.util.List;
 @RequestMapping("/api/users")
 public class UserController {
 
-    private final UserRepository repo;
+    private final UserRepository repository;
 
-    public UserController(UserRepository repo) {
-        this.repo = repo;
+    public UserController(UserRepository repository) {
+        this.repository = repository;
     }
 
     @GetMapping
     public List<User> all() {
-        return repo.findAll();
+        return repository.findAll();
     }
 
     @PostMapping
     public User create(@RequestBody User user) {
-        return repo.save(user);
+        return repository.save(user);
     }
 }
