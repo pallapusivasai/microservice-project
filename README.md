@@ -1,12 +1,14 @@
 # Spring Boot Backend Roadmap – Monolith to Microservices
 
-This repository documents a **complete backend development roadmap** using **Spring Boot**, starting from project setup and ending with a **production-ready microservices system**.
+This repository documents a **complete backend development roadmap** using **Spring Boot**, starting from basic project setup and ending with a **production-ready microservices system**.
 
 ---
 
 ## 🧭 Roadmap Overview
 
-The journey evolves through **15 stages**, covering core Spring concepts, security, databases, and microservices architecture.
+This roadmap represents a **real-world backend journey**, evolving from a simple Spring Boot application into a **scalable, secure, and tested microservices architecture**.
+
+The journey is divided into **16 structured stages**, each with a clear goal and outcome.
 
 ---
 
@@ -15,118 +17,145 @@ The journey evolves through **15 stages**, covering core Spring concepts, securi
 ### Stage 1 – Project Setup & Basics
 - Spring Boot project creation
 - Maven configuration
-- Application structure  
-  **Outcome:** Application starts successfully
+- Standard project structure  
+
+**Outcome:** Application starts successfully.
 
 ---
 
 ### Stage 2 – REST API Fundamentals
-- RESTful endpoints
+- REST principles
 - HTTP methods (GET, POST, PUT, DELETE)
-- JSON request/response  
-  **Outcome:** Basic CRUD APIs
+- JSON handling  
+
+**Outcome:** Basic CRUD REST APIs.
 
 ---
 
 ### Stage 3 – JPA & Database Integration
-- ORM with Hibernate
+- Hibernate ORM
 - Entity mapping
 - Repository layer  
-  **Outcome:** Data persisted in database
+
+**Outcome:** Data persisted in database.
 
 ---
 
 ### Stage 4 – Service Layer & DTOs
 - Business logic separation
-- DTO pattern
-- Clean layered architecture  
-  **Outcome:** Maintainable codebase
+- DTO pattern  
+
+**Outcome:** Clean, maintainable architecture.
 
 ---
 
 ### Stage 5 – Exception Handling & Validation
 - Global exception handling
 - Input validation  
-  **Outcome:** Robust APIs with proper error handling
+
+**Outcome:** Robust APIs.
 
 ---
 
 ### Stage 6 – Security Basics
 - Authentication & authorization
 - Role-based access  
-  **Outcome:** Secured endpoints
+
+**Outcome:** Secured endpoints.
 
 ---
 
 ### Stage 7 – JWT Authentication
 - Stateless authentication
 - Token-based security  
-  **Outcome:** JWT-secured APIs
+
+**Outcome:** JWT-secured APIs.
 
 ---
 
 ### Stage 8 – Monolithic Application
-- Combined domains (Users + Tasks)
-- Single deployable unit
+- Combined domains
 - Single database  
-  **Outcome:** Fully working monolith
+
+**Outcome:** Fully working monolith.
 
 ---
 
 ### Stage 9 – Microservices: Service Decomposition
-- Split monolith into services
-- Independent deployments
-- Database-per-service
+- User Service (8082)
+- Task Service (8081)
+- Database per service  
 
-**Services:**
-- **User Service** (Port 8082)
-- **Task Service** (Port 8081)
-
-**Outcome:** Independent microservices
+**Outcome:** Independent microservices.
 
 ---
 
 ### Stage 10 – Service Discovery & Communication
 - Eureka Server
 - Feign Client  
-  **Outcome:** Services discover and communicate dynamically
+
+**Outcome:** Dynamic service communication.
 
 ---
 
 ### Stage 11 – API Gateway
-- Single entry point
-- Centralized routing & security  
-  **Outcome:** Unified API access
+- Centralized routing
+- Unified security  
+
+**Outcome:** Single entry point.
 
 ---
 
 ### Stage 12 – Centralized Configuration
 - Config Server
-- Environment-based profiles  
-  **Outcome:** Externalized configuration
+- Profiles  
+
+**Outcome:** Externalized configuration.
 
 ---
 
 ### Stage 13 – Resilience & Fault Tolerance
 - Circuit breakers
-- Retry mechanisms
-- Rate limiting  
-  **Outcome:** Stable and resilient services
+- Retry & rate limiting  
+
+**Outcome:** Stable services.
 
 ---
 
 ### Stage 14 – Observability
-- Centralized logging
-- Metrics and tracing  
-  **Outcome:** Monitorable microservices
+- Logging
+- Metrics
+- Tracing  
+
+**Outcome:** Monitorable system.
 
 ---
 
 ### Stage 15 – Deployment & DevOps
-- Dockerization
-- CI/CD pipelines
-- Cloud deployment  
-  **Outcome:** Production-ready system
+- Docker
+- CI/CD
+- Cloud readiness  
+
+**Outcome:** Production-ready system.
+
+---
+
+## 🧪 Stage 16 – Testing Strategy
+
+- Unit tests (JUnit 5, Mockito)
+- Repository tests (`@DataJpaTest`)
+- Controller tests (MockMvc)
+- Integration tests  
+
+**Outcome:** Reliable, test-covered services.
+
+---
+
+## ▶ Running Tests
+
+```bash
+mvn test
+```
 
 ---
 
@@ -139,15 +168,16 @@ The journey evolves through **15 stages**, covering core Spring concepts, securi
 - H2 / MySQL
 - Maven
 - Docker
+- JUnit 5
+- Mockito
 
 ---
 
 ## 🎯 Final Outcome
-By the end of this roadmap, you will have:
-- A strong foundation in Spring Boot
-- Real-world microservices architecture
-- Secure, scalable, and production-ready backend system
+
+This project demonstrates **end-to-end backend engineering**, covering design, security, microservices, testing, and deployment.
 
 ---
 
-**Status: Roadmap Complete ✅**
+## ✅ Status
+**Roadmap Complete with Testing**
