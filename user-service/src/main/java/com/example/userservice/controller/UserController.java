@@ -16,13 +16,22 @@ public class UserController {
         this.repository = repository;
     }
 
+    // CREATE USER
+    @PostMapping
+    public User createUser(@RequestBody User user) {
+        return repository.save(user);
+    }
+
+    // GET ALL USERS
     @GetMapping
-    public List<User> all() {
+    public List<User> getAllUsers() {
         return repository.findAll();
     }
 
-    @PostMapping
-    public User create(@RequestBody User user) {
-        return repository.save(user);
+    // GET USER BY ID (for Feign)
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
     }
 }

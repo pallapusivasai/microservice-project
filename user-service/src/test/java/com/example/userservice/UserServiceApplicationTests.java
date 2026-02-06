@@ -8,6 +8,5 @@ class UserServiceApplicationTests {
 
     @Test
     void contextLoads() {
-        // verifies Spring context loads successfully
     }
 }

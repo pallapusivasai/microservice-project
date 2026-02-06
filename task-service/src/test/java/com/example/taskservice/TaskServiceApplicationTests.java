@@ -8,6 +8,5 @@ class TaskServiceApplicationTests {
 
     @Test
     void contextLoads() {
-        // verifies Spring context loads successfully
     }
 }

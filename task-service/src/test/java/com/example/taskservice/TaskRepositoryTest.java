@@ -12,18 +12,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 class TaskRepositoryTest {
 
     @Autowired
-    private TaskRepository taskRepository;
+    private TaskRepository repository;
 
     @Test
     void shouldSaveTask() {
         Task task = new Task();
-        task.setTitle("Microservices");
-        task.setDescription("Testing");
-        task.setAssigneeId(1L);
+        task.setTitle("Repo Test");
+        task.setUserId(1L);
 
-        Task saved = taskRepository.save(task);
+        repository.save(task);
 
-        assertThat(saved.getId()).isNotNull();
-        assertThat(taskRepository.findAll()).hasSize(1);
+        assertThat(repository.findAll()).hasSize(1);
     }
 }

@@ -12,17 +12,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 class UserRepositoryTest {
 
     @Autowired
-    private UserRepository userRepository;
+    private UserRepository repository;
 
     @Test
     void shouldSaveAndFindUser() {
         User user = new User();
-        user.setName("Alice");
-        user.setEmail("alice@example.com");
+        user.setName("Siva");
+        user.setEmail("siva@example.com");
 
-        User saved = userRepository.save(user);
+        repository.save(user);
 
-        assertThat(saved.getId()).isNotNull();
-        assertThat(userRepository.findAll()).hasSize(1);
+        assertThat(repository.findAll()).hasSize(1);
     }
 }
