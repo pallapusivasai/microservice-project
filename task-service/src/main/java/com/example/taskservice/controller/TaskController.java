@@ -4,7 +4,9 @@ import com.example.taskservice.client.UserClient;
 import com.example.taskservice.client.UserResponse;
 import com.example.taskservice.model.Task;
 import com.example.taskservice.repository.TaskRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -23,9 +25,20 @@ public class TaskController {
     // CREATE TASK
     @PostMapping
     public Task createTask(@RequestBody Task task) {
-        // validate user exists
-        UserResponse user = userClient.getUserById(task.getUserId());
-        return repository.save(task);
+        try {
+            // ✅ CORRECT FIELD
+            UserResponse user = userClient.getUserById(task.getAssigneeId());
+
+            // optional but recommended
+            task.setAssigneeName(user.getName());
+
+            return repository.save(task);
+        } catch (Exception ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Assigned user does not exist"
+            );
+        }
     }
 
     // GET ALL TASKS

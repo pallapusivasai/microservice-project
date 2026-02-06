@@ -11,9 +11,16 @@ public class Task {
     private Long id;
 
     private String title;
-    private Long userId;
+
+    private String description;
+
+    @Column(name = "assignee_id")
+    private Long assigneeId;
+
+    private String assigneeName;
 
     // getters & setters
+
     public Long getId() {
         return id;
     }
@@ -30,11 +37,27 @@ public class Task {
         this.title = title;
     }
 
-    public Long getUserId() {
-        return userId;
+    public String getDescription() {
+        return description;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public Long getAssigneeId() {
+        return assigneeId;
+    }
+
+    public void setAssigneeId(Long assigneeId) {
+        this.assigneeId = assigneeId;
+    }
+
+    public String getAssigneeName() {
+        return assigneeName;
+    }
+
+    public void setAssigneeName(String assigneeName) {
+        this.assigneeName = assigneeName;
     }
 }
